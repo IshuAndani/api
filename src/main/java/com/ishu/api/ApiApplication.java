@@ -23,9 +23,9 @@ public class ApiApplication implements CommandLineRunner {
         String url = "https://bfhldevapigw.healthrx.co.in/hiring/generateWebhook/JAVA";
         String requestJson = """
                 {
-                  "name": "John Doe",
-                  "regNo": "REG12347",
-                  "email": "john@example.com"
+                  "name": "Ishu Andani",
+                  "regNo": "0101CS221061",
+                  "email": "ishuandani21@gmail.com"
                 }
                 """;
 
@@ -34,6 +34,10 @@ public class ApiApplication implements CommandLineRunner {
 
         HttpEntity<String> entity = new HttpEntity<>(requestJson, headers);
         ResponseEntity<String> response = restTemplate.postForEntity(url, entity, String.class);
+
+        // Get and print the status code of the first API call
+        int statusCode1 = response.getStatusCode().value();
+        System.out.println("Webhook Generation Status Code: " + statusCode1);
 
         JsonNode jsonResponse = mapper.readTree(response.getBody());
         String webhookUrl = jsonResponse.get("webhook").asText();
@@ -73,6 +77,10 @@ public class ApiApplication implements CommandLineRunner {
 
         entity = new HttpEntity<>(solutionJson, headers);
         ResponseEntity<String> submitResponse = restTemplate.postForEntity(webhookUrl, entity, String.class);
+
+        // Get and print the status code of the second API call
+        int statusCode2 = submitResponse.getStatusCode().value();
+        System.out.println("Query Submission Status Code: " + statusCode2);
 
         System.out.println("Submit Response: " + submitResponse.getBody());
     }
